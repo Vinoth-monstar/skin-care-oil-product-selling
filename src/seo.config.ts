@@ -59,7 +59,13 @@ export const seo: SeoConfig = {
       "summary": "A single-product storefront for Dr. Pradeepa’s Skin Care Oil, whose supplied label states sulfur free and paraben free. Dr. Pradeepa Surendran practises at Dr Pradeepa’s Skin, Hair & Laser Clinic, 18/B, Pillaiyar Koil St, Thangavel Nagar, Pattukkottai, Tamil Nadu 614601. Customers can send an order enquiry. Price, ingredients, suitability, pack size, availability, delivery and payment must be confirmed with the clinic before purchase. No online payment is taken."
     },
     {
+      "path": "/favicon.ico"
+    },
+    {
       "path": "/llms.txt"
+    },
+    {
+      "path": "/media/$name"
     },
     {
       "path": "/robots.txt"
@@ -70,7 +76,9 @@ export const seo: SeoConfig = {
   ],
   "paths": [
     "/",
+    "/favicon.ico",
     "/llms.txt",
+    "/media/$name",
     "/robots.txt",
     "/sitemap.xml"
   ]
