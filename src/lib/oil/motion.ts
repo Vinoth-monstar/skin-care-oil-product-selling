@@ -144,6 +144,8 @@ export function animateOil(
   })
   visibility.observe(stage)
   const photo = new Image(), herbs = new Image()
+  // The MonstarX storage redirect is cross-origin. WebGL needs CORS textures.
+  photo.crossOrigin = herbs.crossOrigin = 'anonymous'
   photo.src = productPhotos[1].src
   herbs.src = '/media/botanicals.webp'
   function init() {
