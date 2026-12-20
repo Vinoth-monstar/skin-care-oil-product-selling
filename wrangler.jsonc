@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "skin-care-oil-storefront",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "skin-care-oil-storefront-db",
+      "database_id": "94956fd9-8420-4609-aa88-7641b98f8af5",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
