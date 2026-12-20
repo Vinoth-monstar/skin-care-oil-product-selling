@@ -9,6 +9,19 @@ export const Route = createRootRoute({
   // (src/seo.config.ts). A page that wants its own title sets head() in its own route file.
   head: (ctx) => {
     const seo = seoHead(ctx)
+    // Keep the platform's image and alt text authoritative when the card changes.
+    const image = seo.meta.find(tag => tag.property === 'og:image')?.content
+    const alt = seo.meta.find(tag => tag.property === 'og:image:alt')?.content
+    if (image?.endsWith('/dr-pradeepas-skin-care-oil.jpg')) {
+      const index = seo.meta.findIndex(tag => tag.property === 'og:image')
+      seo.meta.splice(index + 1, 0,
+        { property: 'og:image:secure_url', content: image },
+        { property: 'og:image:type', content: 'image/jpeg' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+      )
+    }
+    if (image && alt) seo.meta.push({ name: 'twitter:image:alt', content: alt })
     return { ...seo, links: [...seo.links, { rel: 'stylesheet', href: appCss }, { rel: 'preconnect', href: 'https://fonts.googleapis.com' }, { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' }, { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@72,550;72,650&family=Instrument+Serif:ital@0;1&display=swap' }] }
   },
   shellComponent: RootDocument,
