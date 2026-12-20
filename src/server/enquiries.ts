@@ -6,7 +6,7 @@ import { enquiryInput } from '@/lib/enquiry-input'
 import { validateInput, invalidInput } from '@/lib/monstarx/validation'
 
 export const createEnquiry = createServerFn({ method: 'POST' })
-  .inputValidator((input: unknown) => input)
+  .validator((input: unknown) => input)
   .handler(async ({ data }) => {
     const checked = validateInput(enquiryInput, data)
     if (!checked.ok) return { error: checked.error }
@@ -30,9 +30,9 @@ export const createEnquiry = createServerFn({ method: 'POST' })
   })
 
 export const checkEnquiry = createServerFn({ method: 'GET' })
-  .inputValidator((input: { id: string }) => input)
+  .validator((input: { id: string }) => input)
   .handler(async ({ data }) => {
-    if (typeof data.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.id)) return { error: 'This enquiry could not be identified. Please visit the clinic for assistance.' }
+    if (typeof data?.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.id)) return { error: 'This enquiry could not be identified. Please visit the clinic for assistance.' }
     try {
       const db = await getDb()
       // The unguessable per-browser request ID is a capability. No contact details are returned.
